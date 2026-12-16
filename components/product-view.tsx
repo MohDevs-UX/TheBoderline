@@ -144,14 +144,14 @@ export function ProductPurchase({ product }: { product: Product }) {
           <button
             type="button"
             onClick={handleAdd}
-            className="h-12 flex-1 border border-foreground text-sm font-semibold uppercase tracking-wide hover:bg-foreground hover:text-background"
+            className="h-12 sm:flex-1 border border-foreground text-sm font-semibold uppercase tracking-wide hover:bg-foreground hover:text-background"
           >
             Add to cart - {formatPrice(product.price * quantity)}
           </button>
           <button
             type="button"
             onClick={handleBuyNow}
-            className="h-12 flex-1 bg-primary text-sm font-semibold uppercase tracking-wide text-primary-foreground hover:bg-foreground"
+            className="h-12 sm:flex-1 bg-primary text-sm font-semibold uppercase tracking-wide text-primary-foreground hover:bg-foreground"
           >
             Order now
           </button>

@@ -54,8 +54,10 @@ export function ProductImage({
         {category}
       </span>
       <span
-        className={`font-extrabold uppercase leading-[0.85] tracking-tight text-balance ${
-          size === 'large' ? 'text-6xl md:text-7xl' : 'text-3xl'
+        className={`font-extrabold uppercase leading-[0.9] tracking-tight text-balance break-words ${
+          size === 'large'
+            ? 'text-5xl sm:text-6xl md:text-7xl'
+            : 'text-xl sm:text-3xl'
         }`}
       >
         {name}
