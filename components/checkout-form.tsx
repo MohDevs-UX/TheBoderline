@@ -111,6 +111,8 @@ export function CheckoutForm() {
   const [payment, setPayment] = useState<PaymentMethod>('momo')
   const [placed, setPlaced] = useState<{
     url: string
+    message: string
+    opened: boolean
     reference: string
     payment: PaymentMethod
     total: number
@@ -132,10 +134,19 @@ export function CheckoutForm() {
       total,
     }
 
-    const url = whatsappUrl(buildOrderMessage(order))
-    setPlaced({ url, reference: order.reference, payment, total })
-    clear()
-    window.open(url, '_blank', 'noopener,noreferrer')
+    const message = buildOrderMessage(order)
+    const url = whatsappUrl(message)
+    const popup = window.open(url, '_blank')
+    if (popup) popup.opener = null
+    setPlaced({
+      url,
+      message,
+      reference: order.reference,
+      payment,
+      total,
+      opened: Boolean(popup),
+    })
+    if (popup) clear()
   }
 
   if (placed) {
@@ -149,19 +160,33 @@ export function CheckoutForm() {
             One last step: send it on WhatsApp
           </h1>
           <p className="mt-4 text-muted-foreground text-pretty">
-            Your order message is ready. If WhatsApp did not open, use the
-            button below. Your order is only placed once the message is sent.
+            {placed.opened
+              ? 'Your order message is ready. If WhatsApp did not open, use the button below.'
+              : 'Your browser blocked WhatsApp from opening on its own. Tap the button below to send your order.'}{' '}
+            Your order is only placed once the message is sent.
           </p>
         </div>
         <a
           href={placed.url}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={clear}
           className="flex h-14 items-center justify-center gap-2 bg-primary text-sm font-semibold uppercase tracking-wide text-primary-foreground hover:bg-foreground"
         >
           <MessageCircle className="size-5" aria-hidden />
           Open WhatsApp
         </a>
+        <div className="flex flex-col gap-2 border border-border bg-card p-4">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-semibold">
+              WhatsApp not working? Send it manually
+            </p>
+            <CopyButton value={placed.message} label="order message" />
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Copy the message and paste it into a chat with {PAYMENT_NUMBER}.
+          </p>
+        </div>
         <section aria-labelledby="pay-heading" className="flex flex-col gap-3">
           <h2
             id="pay-heading"
@@ -173,6 +198,7 @@ export function CheckoutForm() {
         </section>
         <Link
           href="/"
+          onClick={clear}
           className="text-sm underline underline-offset-4 hover:text-primary"
         >
           Continue shopping

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Minus, Plus, ShoppingBag, X } from 'lucide-react'
 import { useCart } from '@/components/cart-provider'
 import { ProductImage } from '@/components/product-image'
@@ -11,6 +12,11 @@ export function CartDrawer() {
   const { items, total, count, isOpen, closeCart, setQuantity, removeItem } =
     useCart()
   const closeRef = useRef<HTMLButtonElement>(null)
+  const pathname = usePathname()
+
+  useEffect(() => {
+    closeCart()
+  }, [pathname, closeCart])
 
   useEffect(() => {
     if (!isOpen) return

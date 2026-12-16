@@ -9,7 +9,7 @@ import type { Product } from '@/lib/products'
 
 export function ProductPurchase({ product }: { product: Product }) {
   const router = useRouter()
-  const { addItem } = useCart()
+  const { addItem, closeCart } = useCart()
   const [colorName, setColorName] = useState(product.colors[0]?.name ?? '')
   const [size, setSize] = useState('')
   const [quantity, setQuantity] = useState(1)
@@ -44,6 +44,7 @@ export function ProductPurchase({ product }: { product: Product }) {
     const item = buildItem()
     if (!item) return
     addItem(item, quantity)
+    closeCart()
     router.push('/checkout')
   }
 
