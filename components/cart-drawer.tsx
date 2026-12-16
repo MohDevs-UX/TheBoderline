@@ -78,6 +78,8 @@ export function CartDrawer() {
                   <Link
                     href={`/product/${item.slug}`}
                     onClick={closeCart}
+                    aria-hidden
+                    tabIndex={-1}
                     className="block w-20 shrink-0 self-start"
                   >
                     <ProductImage
