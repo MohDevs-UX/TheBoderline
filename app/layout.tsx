@@ -21,7 +21,7 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   title: 'The Boderline | Clothing store',
   description:
-    'Shop The Boderline clothing collection. Add to cart, pay by Mobile Money or bank transfer, and confirm your order on WhatsApp.',
+    'Shop The Boderline clothing collection. Add to cart, pay by Mobile Money, and confirm your order on WhatsApp.',
 }
 
 export const viewport: Viewport = {

@@ -8,6 +8,7 @@ import { ProductImage } from '@/components/product-image'
 import { formatPrice } from '@/lib/format'
 import {
   BANK_DETAILS,
+  BANK_TRANSFER_ENABLED,
   PAYMENT_NUMBER,
   hasBankDetails,
 } from '@/lib/store-config'
@@ -102,6 +103,30 @@ function PaymentInstructions({
     </div>
   )
 }
+
+const paymentOptions: {
+  id: PaymentMethod
+  title: string
+  hint: string
+  Icon: typeof Smartphone
+}[] = [
+  {
+    id: 'momo',
+    title: 'Mobile Money',
+    hint: `Pay to ${PAYMENT_NUMBER}`,
+    Icon: Smartphone,
+  },
+  ...(BANK_TRANSFER_ENABLED
+    ? [
+        {
+          id: 'bank' as const,
+          title: 'Bank transfer',
+          hint: 'Transfer to our account',
+          Icon: Landmark,
+        },
+      ]
+    : []),
+]
 
 const inputClass =
   'h-12 w-full border border-border bg-card px-3 text-base outline-offset-2 focus-visible:border-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'
@@ -290,23 +315,10 @@ export function CheckoutForm() {
           <legend className="mb-1 text-sm font-semibold uppercase tracking-wide">
             Payment method
           </legend>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {(
-              [
-                {
-                  id: 'momo',
-                  title: 'Mobile Money',
-                  hint: `Pay to ${PAYMENT_NUMBER}`,
-                  Icon: Smartphone,
-                },
-                {
-                  id: 'bank',
-                  title: 'Bank transfer',
-                  hint: 'Transfer to our account',
-                  Icon: Landmark,
-                },
-              ] as const
-            ).map(({ id, title, hint, Icon }) => (
+          <div
+            className={`grid gap-3 ${paymentOptions.length > 1 ? 'sm:grid-cols-2' : ''}`}
+          >
+            {paymentOptions.map(({ id, title, hint, Icon }) => (
               <label key={id} className="cursor-pointer">
                 <input
                   type="radio"

@@ -8,6 +8,9 @@ export const WHATSAPP_NUMBER = '233598541644'
 
 export const CURRENCY = 'GH₵'
 
+/** Set to true to offer bank transfer again at checkout and on the home page. */
+export const BANK_TRANSFER_ENABLED = false
+
 /**
  * Fill these in to show bank details at checkout. While any field is empty,
  * customers are told the bank details will be sent to them on WhatsApp.

@@ -1,7 +1,7 @@
 import { Landmark, MessageCircle, Smartphone } from 'lucide-react'
 import { ProductGrid } from '@/components/product-grid'
 import { CATEGORIES, getProducts } from '@/lib/products'
-import { PAYMENT_NUMBER } from '@/lib/store-config'
+import { BANK_TRANSFER_ENABLED, PAYMENT_NUMBER } from '@/lib/store-config'
 
 const steps = [
   {
@@ -14,11 +14,15 @@ const steps = [
     title: 'Mobile Money',
     text: `Send the total to ${PAYMENT_NUMBER}.`,
   },
-  {
-    Icon: Landmark,
-    title: 'Bank transfer',
-    text: 'Prefer the bank? Choose it at checkout and get the details.',
-  },
+  ...(BANK_TRANSFER_ENABLED
+    ? [
+        {
+          Icon: Landmark,
+          title: 'Bank transfer',
+          text: 'Prefer the bank? Choose it at checkout and get the details.',
+        },
+      ]
+    : []),
 ]
 
 export default async function HomePage() {
@@ -81,7 +85,9 @@ export default async function HomePage() {
           >
             How ordering works
           </h2>
-          <ul className="grid gap-px border border-foreground bg-foreground md:grid-cols-3">
+          <ul
+            className={`grid gap-px border border-foreground bg-foreground ${steps.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}
+          >
             {steps.map(({ Icon, title, text }) => (
               <li key={title} className="flex flex-col gap-3 bg-card p-6">
                 <Icon className="size-7 text-primary" aria-hidden />

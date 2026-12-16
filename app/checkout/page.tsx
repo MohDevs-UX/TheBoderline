@@ -3,7 +3,7 @@ import { CheckoutForm } from '@/components/checkout-form'
 
 export const metadata: Metadata = {
   title: 'Checkout | The Boderline',
-  description: 'Choose Mobile Money or bank transfer and send your order on WhatsApp.',
+  description: 'Pay by Mobile Money and send your order on WhatsApp.',
 }
 
 export default function CheckoutPage() {
